@@ -1,13 +1,15 @@
 export const jornada = {
-  modelos: { hombres: 2, mujeres: 2, condicion: "alopecia" },
+  modelos: { cantidad: 6 },
   refrigerio: { hora: 10, minuto: 0 },
 } as const;
 
-export const notaModelos = `Vamos a tener ${jornada.modelos.hombres + jornada.modelos.mujeres} modelos con ${jornada.modelos.condicion}: ${jornada.modelos.hombres} hombres y ${jornada.modelos.mujeres} mujeres.`;
+export const notaModelos = `Vamos a tener ${jornada.modelos.cantidad} modelos.`;
 export const notaRefrigerio = `Coffee break a las ${jornada.refrigerio.hora} a. m.`;
 
 export const promocionTresDias = {
-  precioUSD: 1050,
+  precioUSD: 1294,
+  preventa: { numero: 1, precioUSD: 1050, limite: { dia: 17, mes: 11 } },
+  reservaUSD: 100,
   regalo: {
     nombre: "Kit de Restauración Capilar",
     productos: ["1 reposición lipídica", "1 reposición proteica", "1 reposición aminoácidos"],

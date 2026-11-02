@@ -25,7 +25,7 @@ import ref1 from "@/assets/ref-1.webp.asset.json";
 import ref2 from "@/assets/ref-2.webp.asset.json";
 import ref3 from "@/assets/ref-3.webp.asset.json";
 import kit from "@/assets/kit.webp.asset.json";
-import { bioregeneracionModulos, notaModelos, notaRefrigerio, promocionTresDias } from "@/lib/masterclass-jornada";
+import { bioregeneracionModulos, jornada, notaModelos, notaRefrigerio, promocionTresDias } from "@/lib/masterclass-jornada";
 import { Gift, BadgePercent } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
       { title: "Master Class Capilar · Orlando, Florida · 1 al 3 de diciembre" },
       { name: "description", content: "Capacitación capilar presencial de 3 días con Cristina en Orlando, Florida: tricología, alisados, reparación intensiva y BIOREGENERACIÓN." },
       { property: "og:title", content: "Master Class Capilar · Orlando, Florida" },
-      { property: "og:description", content: "1 al 3 de diciembre · Formación presencial con 4 modelos con alopecia: 2 hombres y 2 mujeres." },
+      { property: "og:description", content: `1 al 3 de diciembre · Formación presencial en Orlando, Florida, con ${jornada.modelos.cantidad} modelos de práctica.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -203,8 +203,8 @@ function Index() {
             <span className="glass inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em]">📅 1 al 3 de diciembre</span>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Capacitación capilar</p>
             <h1 className="text-6xl font-bold leading-[0.95] md:text-8xl">Master<br /><span className="text-gold">Class</span></h1>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em]">Estados Unidos · Florida · Orlando</p>
-            <p className="mt-6 max-w-lg text-lg">3 días de formación, presencial y de mucha práctica. <strong className="font-semibold">{notaModelos}</strong></p>
+            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em]">Estados Unidos<span className="mt-2 block">Orlando Florida</span></p>
+            <p className="mt-6 max-w-lg text-lg">3 días de formación presencial y de mucha práctica.<strong className="mt-2 block font-semibold">{notaModelos}</strong></p>
             <p className="mt-3 text-sm font-semibold text-muted-foreground">{notaRefrigerio}</p>
             <div className="mt-8 flex flex-wrap gap-3"><CTA /><CTA variant="outline">Ver temario</CTA></div>
           </Reveal>
@@ -223,7 +223,7 @@ function Index() {
           <Reveal className="text-center">
             <Eyebrow>Temario</Eyebrow>
             <h2 className="mt-3 text-4xl font-bold md:text-5xl">Lo que dominarás en 3 días</h2>
-            <p className="mx-auto mt-4 max-w-2xl opacity-80">3 días de formación, presencial y de mucha práctica.</p>
+            <p className="mx-auto mt-4 max-w-2xl opacity-80">3 días de formación presencial y de mucha práctica.<strong className="mt-2 block font-semibold">{notaModelos}</strong></p>
           </Reveal>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {["Tricología capilar aplicada en la peluquería.", "Técnicas avanzadas en reparación intensiva.", "Protocolos, alisados tecnológicos.", "Análisis capilar con capilógrafo.", "Terapias capilares (personalización de protocolos), alisados tecnológicos."].map((t, i) => (
@@ -237,7 +237,7 @@ function Index() {
             </Reveal>
           </div>
           <div className="mt-14 grid grid-cols-3 gap-4 text-center">
-            {[[3, "Días de formación", ""], [4, "Modelos de práctica", ""], [190, "Personas capacitadas", "+"]].map(([n, l, p]) => (
+            {[[3, "Días de formación", ""], [jornada.modelos.cantidad, "Modelos de práctica", ""], [190, "Personas capacitadas", "+"]].map(([n, l, p]) => (
               <Reveal key={l as string}><p className="text-4xl font-bold text-gold md:text-6xl"><Counter to={n as number} prefix={p as string} /></p><p className="mt-1 text-xs uppercase tracking-widest opacity-70">{l}</p></Reveal>
             ))}
           </div>
@@ -338,7 +338,7 @@ function Index() {
             {precios.map((p, i) => (
               <Reveal key={p.tag} delay={i * 100}>
                 <div className={`lift relative flex h-full flex-col rounded-3xl border p-8 ${p.featured ? "bg-secondary text-secondary-foreground shadow-gold" : "glass shadow-soft"}`}>
-                  {p.featured && <span className="absolute -top-3 right-6 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-primary-foreground">Completo</span>}
+                  {p.featured && <span className="absolute -top-3 right-6 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{promocionTresDias.preventa.numero}ª preventa</span>}
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{p.tag} · {p.dias}</span>
                   <h3 className="mt-4 text-2xl font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm opacity-80">{p.extra}</p>
@@ -361,7 +361,17 @@ function Index() {
                     </div>
                   )}
                   <div className="mt-auto pt-8">
-                    <p className="text-4xl font-bold text-gold">${p.price.toLocaleString("en-US")} <span className="text-base">USD</span></p>
+                    {p.featured ? (
+                      <>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Primera preventa</p>
+                        <p className="mt-2 text-4xl font-bold text-gold">${promocionTresDias.preventa.precioUSD.toLocaleString("en-US")} <span className="text-base">USD</span></p>
+                        <p className="mt-2 text-sm">Hasta el {promocionTresDias.preventa.limite.dia} de {new Intl.DateTimeFormat("es", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, promocionTresDias.preventa.limite.mes - 1, 1)))}</p>
+                        <p className="mt-4 text-sm opacity-80">Precio full: <span className="font-semibold">${p.price.toLocaleString("en-US")} USD</span></p>
+                        <p className="mt-4 border-t border-primary/30 pt-4 text-base font-semibold">Separa el cupo con <span className="text-primary">${promocionTresDias.reservaUSD} USD</span></p>
+                      </>
+                    ) : (
+                      <p className="text-4xl font-bold text-gold">${p.price.toLocaleString("en-US")} <span className="text-base">USD</span></p>
+                    )}
                     <a href="#inscripcion" className="mt-6 block rounded-full bg-gold py-3 text-center text-sm font-semibold uppercase tracking-widest text-primary-foreground transition hover:brightness-110">Reservar</a>
                   </div>
                 </div>
