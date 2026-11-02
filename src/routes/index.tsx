@@ -23,6 +23,7 @@ import ref1 from "@/assets/ref-1.webp.asset.json";
 import ref2 from "@/assets/ref-2.webp.asset.json";
 import ref3 from "@/assets/ref-3.webp.asset.json";
 import kit from "@/assets/kit.webp.asset.json";
+import { bioregeneracionModulos, notaModelos, notaRefrigerio } from "@/lib/masterclass-jornada";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/")({
       { title: "Master Class Capilar · Orlando, Florida · 1 al 3 de diciembre" },
       { name: "description", content: "Capacitación capilar presencial de 3 días con Cristina en Orlando, Florida: tricología, alisados, reparación intensiva y BIOREGENERACIÓN." },
       { property: "og:title", content: "Master Class Capilar · Orlando, Florida" },
-      { property: "og:description", content: "1 al 3 de diciembre · 3 días de formación presencial con 4 modelos de práctica." },
+      { property: "og:description", content: "1 al 3 de diciembre · Formación presencial con 4 modelos con alopecia: 2 hombres y 2 mujeres." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -200,7 +201,8 @@ function Index() {
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Capacitación capilar</p>
             <h1 className="text-6xl font-bold leading-[0.95] md:text-8xl">Master<br /><span className="text-gold">Class</span></h1>
             <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em]">Estados Unidos · Florida · Orlando</p>
-            <p className="mt-6 max-w-lg text-lg">3 días de formación, presencial y de mucha práctica. <strong className="font-semibold">Vamos a tener 4 modelos esos días.</strong></p>
+            <p className="mt-6 max-w-lg text-lg">3 días de formación, presencial y de mucha práctica. <strong className="font-semibold">{notaModelos}</strong></p>
+            <p className="mt-3 text-sm font-semibold text-muted-foreground">{notaRefrigerio}</p>
             <div className="mt-8 flex flex-wrap gap-3"><CTA /><CTA variant="outline">Ver temario</CTA></div>
           </Reveal>
           <Reveal delay={200} className="hidden md:block">
@@ -290,18 +292,32 @@ function Index() {
       </section>
 
       {/* DIA 3 */}
-      <section className="bg-secondary px-6 py-24 text-secondary-foreground">
+      <section id="bioregeneracion" className="bg-secondary px-6 py-24 text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <Reveal>
             <Eyebrow>Día 3 · 3 de diciembre</Eyebrow>
-            <h2 className="mt-3 text-5xl font-bold md:text-6xl text-gold">BIOREGENERACIÓN</h2>
+            <h2 className="mt-3 break-words text-4xl font-bold text-gold md:text-5xl">BIOREGENERACIÓN<br /><span className="text-2xl text-secondary-foreground md:text-3xl">Capilar avanzada</span></h2>
             <p className="mt-6 opacity-80">Una jornada completa dedicada a la bioregeneración capilar, con práctica en modelos reales.</p>
-            <div className="glass-dark mt-6 rounded-2xl p-5 font-semibold">Vamos a tener 4 modelos esos días.</div>
+            <p className="mt-6 font-semibold text-gold">{notaModelos}</p>
+            <p className="mt-3 font-semibold">{notaRefrigerio}</p>
             <div className="mt-8"><CTA /></div>
           </Reveal>
           <Reveal delay={150}><img src={lab.url} alt="Cristina en su laboratorio capilar" className="w-full rounded-[2rem] shadow-gold" /></Reveal>
         </div>
         <div className="mx-auto mt-14 max-w-6xl"><Pilares dark /></div>
+        <div className="mx-auto mt-14 grid max-w-6xl gap-x-12 gap-y-10 md:grid-cols-2">
+          {bioregeneracionModulos.map((modulo) => (
+            <Reveal key={modulo.n} className="border-t border-primary/40 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold">Módulo {modulo.n}</p>
+              <h3 className="mt-2 text-xl font-semibold">{modulo.titulo}</h3>
+              <ul className="mt-5 space-y-3">
+                {modulo.temas.map((tema) => (
+                  <li key={tema} className="flex gap-3 text-sm"><span aria-hidden="true" className="text-gold">✓</span><span>{tema}</span></li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* INVERSION */}
