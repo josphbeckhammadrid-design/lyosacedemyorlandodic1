@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      masterclass_inscripciones: {
+        Row: {
+          apellido: string
+          created_at: string
+          email: string
+          id: string
+          nombre: string
+          telefono: string
+        }
+        Insert: {
+          apellido: string
+          created_at?: string
+          email: string
+          id?: string
+          nombre: string
+          telefono: string
+        }
+        Update: {
+          apellido?: string
+          created_at?: string
+          email?: string
+          id?: string
+          nombre?: string
+          telefono?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
