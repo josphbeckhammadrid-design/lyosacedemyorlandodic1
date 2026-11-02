@@ -4,7 +4,7 @@ export const jornada = {
 } as const;
 
 export const notaModelos = `Vamos a tener ${jornada.modelos.hombres + jornada.modelos.mujeres} modelos con ${jornada.modelos.condicion}: ${jornada.modelos.hombres} hombres y ${jornada.modelos.mujeres} mujeres.`;
-export const notaRefrigerio = `Se dará refrigerio a las ${jornada.refrigerio.hora} a. m.`;
+export const notaRefrigerio = `Coffee break a las ${jornada.refrigerio.hora} a. m.`;
 
 export const bioregeneracionModulos = [
   { n: 1, titulo: "Fundamentos de tricología", temas: ["Anatomía del cuero cabelludo", "Estructura de la piel (epidermis, dermis, hipodermis)", "Ciclo de crecimiento capilar (anágena, catágena, telógena)", "Tipos de cuero cabelludo", "Zonas craneales (frontal, parietal, occipital)", "Profundidades seguras de trabajo"] },
