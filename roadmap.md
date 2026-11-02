@@ -1,6 +1,6 @@
 - [x] Incorporar los regalos y el descuento verificados en la opción de tres días.
 - [x] Incorporar el temario de BIOREGENERACIÓN del PDF sin añadir módulos ausentes.
-- [ ] Actualizar entrada: Estados Unidos y debajo Orlando Florida; seis modelos tras la formación presencial.
-- [ ] Mostrar primera preventa de $1050 hasta el 17 de noviembre, reserva de $100 y precio full de $1294.
+- [x] Actualizar entrada: Estados Unidos y debajo Orlando Florida; seis modelos tras la formación presencial.
+- [x] Mostrar primera preventa de $1050 hasta el 17 de noviembre, reserva de $100 y precio full de $1294.
 - [x] Mostrar refrigerio a las 10 a. m.
 - [x] Verificar reglas y presentación de la sección actualizada.
