@@ -34,8 +34,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "1 al 3 de diciembre · Formación presencial con 4 modelos con alopecia: 2 hombres y 2 mujeres." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: hero.url },
-      { name: "twitter:image", content: hero.url },
     ],
   }),
   component: Index,
