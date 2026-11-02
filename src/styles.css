@@ -46,6 +46,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-whatsapp: var(--whatsapp);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -62,30 +63,32 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.975 0.008 80);
-  --foreground: oklch(0.2 0.01 60);
-  --card: oklch(0.99 0.005 80);
-  --card-foreground: oklch(0.2 0.01 60);
-  --popover: oklch(0.99 0.005 80);
-  --popover-foreground: oklch(0.2 0.01 60);
-  --primary: oklch(0.68 0.12 75);
-  --primary-foreground: oklch(0.99 0.005 80);
-  --secondary: oklch(0.2 0.01 60);
-  --secondary-foreground: oklch(0.97 0.01 80);
-  --muted: oklch(0.94 0.012 80);
-  --muted-foreground: oklch(0.45 0.02 60);
-  --accent: oklch(0.9 0.05 85);
+  --radius: 1rem;
+  --background: oklch(0.982 0.005 75);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.72 0.1 80);
+  --primary-foreground: oklch(0.18 0 0);
+  --secondary: oklch(0.19 0 0);
+  --secondary-foreground: oklch(0.97 0.005 75);
+  --muted: oklch(0.955 0.01 75);
+  --muted-foreground: oklch(0.45 0.01 70);
+  --accent: oklch(0.92 0.04 82);
   --accent-foreground: oklch(0.25 0.02 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.86 0.04 80);
-  --input: oklch(0.86 0.04 80);
-  --ring: oklch(0.68 0.12 75);
-  --gold-gradient: linear-gradient(135deg, oklch(0.85 0.11 88), oklch(0.62 0.12 70));
-  --shadow-gold: 0 20px 50px -20px oklch(0.6 0.12 70 / 0.45);
-  --font-display: "Cormorant Garamond", serif;
-  --font-body: "Montserrat", sans-serif;
+  --border: oklch(0.88 0.03 80);
+  --input: oklch(0.88 0.03 80);
+  --ring: oklch(0.72 0.1 80);
+  --whatsapp: oklch(0.72 0.17 150);
+  --gold-gradient: linear-gradient(135deg, oklch(0.86 0.08 85), oklch(0.66 0.1 70));
+  --shadow-gold: 0 24px 60px -24px oklch(0.6 0.1 70 / 0.5);
+  --shadow-soft: 0 10px 40px -15px oklch(0.2 0 0 / 0.15);
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
 }
 
 .dark {
@@ -139,3 +142,22 @@
 @utility bg-gold { background-image: var(--gold-gradient); }
 @utility text-gold { background-image: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility glass {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--secondary-foreground) 6%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+}
+@utility lift {
+  transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+  &:hover { transform: translateY(-6px); box-shadow: var(--shadow-gold); border-color: var(--primary); }
+}
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--whatsapp) 60%, transparent); } 100% { box-shadow: 0 0 0 22px transparent; } }
+.wa-pulse { animation: wa-pulse 2s infinite; }
