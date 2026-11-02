@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WA = "https://wa.me/573135959808?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20salud%20capilar";
+const WA = `https://wa.me/573135959808?text=${encodeURIComponent("Quiero más información sobre la capacitación en Estados Unidos, Orlando")}`;
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
