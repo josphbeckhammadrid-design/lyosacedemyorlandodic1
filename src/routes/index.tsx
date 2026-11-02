@@ -304,11 +304,11 @@ function Index() {
             <p className="mt-3 font-semibold">{notaRefrigerio}</p>
             <div className="mt-8"><CTA /></div>
           </Reveal>
-          <Reveal delay={150} className="grid grid-cols-2 items-center gap-4">
-            <img src={bioCertificacion.url} alt="Entrega de certificado en el catálogo de bioregeneración capilar" loading="lazy" className="aspect-[3/4] w-full object-contain" />
-            <img src={bioPractica.url} alt="Práctica capilar del catálogo de bioregeneración" loading="lazy" className="aspect-[3/4] w-full object-contain" />
-            <img src={bioGrupo.url} alt="Grupo de participantes del catálogo de bioregeneración capilar" loading="lazy" className="col-span-2 mx-auto aspect-[450/389] w-full max-w-sm object-contain" />
-          </Reveal>
+          <div className="grid grid-cols-2 items-center gap-4">
+            <img src={bioCertificacion.url} alt="Entrega de certificado en el catálogo de bioregeneración capilar" className="aspect-[3/4] w-full object-contain" />
+            <img src={bioPractica.url} alt="Práctica capilar del catálogo de bioregeneración" className="aspect-[3/4] w-full object-contain" />
+            <img src={bioGrupo.url} alt="Grupo de participantes del catálogo de bioregeneración capilar" className="col-span-2 mx-auto aspect-[450/389] w-full max-w-sm object-contain" />
+          </div>
         </div>
         <div className="mx-auto mt-14 max-w-6xl"><Pilares dark /></div>
         <div className="mx-auto mt-14 grid max-w-6xl gap-x-12 gap-y-10 md:grid-cols-2">
