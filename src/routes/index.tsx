@@ -25,7 +25,8 @@ import ref1 from "@/assets/ref-1.webp.asset.json";
 import ref2 from "@/assets/ref-2.webp.asset.json";
 import ref3 from "@/assets/ref-3.webp.asset.json";
 import kit from "@/assets/kit.webp.asset.json";
-import { bioregeneracionModulos, notaModelos, notaRefrigerio } from "@/lib/masterclass-jornada";
+import { bioregeneracionModulos, notaModelos, notaRefrigerio, promocionTresDias } from "@/lib/masterclass-jornada";
+import { Gift, BadgePercent } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -166,7 +167,7 @@ const dia2Mods: Modulo[] = [
 const precios = [
   { tag: "Opción 1", dias: "2 días", title: "1 y 2 de diciembre", extra: "+ Kit de Restauración Capilar", price: 697 },
   { tag: "Opción 2", dias: "Día 3", title: "3er día", extra: "Sólo BIOREGENERACIÓN", price: 597 },
-  { tag: "Opción 3", dias: "3 días", title: "Los 3 días full", extra: "1, 2 y 3 de diciembre", price: 1050, featured: true },
+  { tag: "Opción 3", dias: "3 días", title: "Los 3 días full", extra: "1, 2 y 3 de diciembre", price: promocionTresDias.precioUSD, featured: true },
 ];
 
 const beneficios = [
@@ -341,6 +342,24 @@ function Index() {
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{p.tag} · {p.dias}</span>
                   <h3 className="mt-4 text-2xl font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm opacity-80">{p.extra}</p>
+                  {p.featured && (
+                    <div className="mt-6 space-y-5 border-t border-primary/30 pt-5">
+                      <div className="flex items-start gap-3">
+                        <Gift aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <div>
+                          <p className="text-sm font-semibold text-primary">Regalos incluidos</p>
+                          <p className="mt-1 text-sm font-semibold">{promocionTresDias.regalo.nombre} GRATIS</p>
+                          <ul className="mt-2 space-y-1 text-xs opacity-80">
+                            {promocionTresDias.regalo.productos.map((producto) => <li key={producto}>✓ {producto}</li>)}
+                          </ul>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <BadgePercent aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <p className="text-sm font-semibold">{promocionTresDias.descuento.porcentaje}% de descuento en {promocionTresDias.descuento.categoria}</p>
+                      </div>
+                    </div>
+                  )}
                   <div className="mt-auto pt-8">
                     <p className="text-4xl font-bold text-gold">${p.price.toLocaleString("en-US")} <span className="text-base">USD</span></p>
                     <a href="#inscripcion" className="mt-6 block rounded-full bg-gold py-3 text-center text-sm font-semibold uppercase tracking-widest text-primary-foreground transition hover:brightness-110">Reservar</a>
@@ -402,7 +421,7 @@ function Index() {
             <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-gold">Reposición proteica • lipídica • booster molecular</p>
             <p className="mt-4 opacity-80">Sistema profesional basado en la biotecnología capilar, diseñado para reconstruir, reponer y restaurar la fibra capilar desde el interior, devolviendo elasticidad, brillo y vitalidad al cabello.</p>
             <ul className="mt-6 space-y-3">{["1 reposición lipídica", "1 reposición proteica", "1 reposición aminoácidos"].map((x) => <li key={x} className="glass-dark rounded-xl px-5 py-3">✦ {x}</li>)}</ul>
-            <p className="mt-6 text-sm opacity-80">Incluido en la Opción 1 (1 y 2 de diciembre).</p>
+            <p className="mt-6 text-sm opacity-80">Incluido en la Opción 1 (1 y 2 de diciembre) y de regalo en la Opción 3 (los 3 días full).</p>
             <div className="mt-6"><CTA>Solicita tu kit hoy</CTA></div>
           </Reveal>
         </div>
