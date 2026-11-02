@@ -1,0 +1,4 @@
+- [x] Incorporar el temario de BIOREGENERACIÓN del PDF sin añadir módulos ausentes.
+- [x] Especificar cuatro modelos con alopecia: dos hombres y dos mujeres.
+- [x] Mostrar refrigerio a las 10 a. m.
+- [ ] Verificar reglas y presentación de la sección actualizada.

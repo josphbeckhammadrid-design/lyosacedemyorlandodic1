@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the event logistics and bioregeneration curriculum in a browser-safe shared data module so displayed event facts and their rule tests use the same source.
