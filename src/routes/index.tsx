@@ -17,7 +17,9 @@ import dia2 from "@/assets/dia2-lyos.png.asset.json";
 import afro from "@/assets/alisado-afro.webp.asset.json";
 import densificacion from "@/assets/densificacion.webp.asset.json";
 import amino from "@/assets/aminocomplex.webp.asset.json";
-import lab from "@/assets/lab.jpg.asset.json";
+import bioCertificacion from "@/assets/bioregeneracion-certificacion.png.asset.json";
+import bioPractica from "@/assets/bioregeneracion-practica.png.asset.json";
+import bioGrupo from "@/assets/bioregeneracion-grupo.png.asset.json";
 import egresadas from "@/assets/egresadas.webp.asset.json";
 import ref1 from "@/assets/ref-1.webp.asset.json";
 import ref2 from "@/assets/ref-2.webp.asset.json";
@@ -302,7 +304,11 @@ function Index() {
             <p className="mt-3 font-semibold">{notaRefrigerio}</p>
             <div className="mt-8"><CTA /></div>
           </Reveal>
-          <Reveal delay={150}><img src={lab.url} alt="Cristina en su laboratorio capilar" className="w-full rounded-[2rem] shadow-gold" /></Reveal>
+          <Reveal delay={150} className="grid grid-cols-2 items-center gap-4">
+            <img src={bioCertificacion.url} alt="Entrega de certificado en el catálogo de bioregeneración capilar" loading="lazy" className="aspect-[3/4] w-full object-contain" />
+            <img src={bioPractica.url} alt="Práctica capilar del catálogo de bioregeneración" loading="lazy" className="aspect-[3/4] w-full object-contain" />
+            <img src={bioGrupo.url} alt="Grupo de participantes del catálogo de bioregeneración capilar" loading="lazy" className="col-span-2 mx-auto aspect-[450/389] w-full max-w-sm object-contain" />
+          </Reveal>
         </div>
         <div className="mx-auto mt-14 max-w-6xl"><Pilares dark /></div>
         <div className="mx-auto mt-14 grid max-w-6xl gap-x-12 gap-y-10 md:grid-cols-2">
