@@ -337,8 +337,7 @@ function Index() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {precios.map((p, i) => (
               <Reveal key={p.tag} delay={i * 100}>
-                <div className={`lift relative flex h-full flex-col rounded-3xl border p-8 ${p.featured ? "bg-secondary text-secondary-foreground shadow-gold" : "glass shadow-soft"}`}>
-                  {p.featured && <span className="absolute -top-3 right-6 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{promocionTresDias.preventa.numero}ª preventa</span>}
+                <div className="glass lift relative flex h-full flex-col rounded-3xl border p-8 shadow-soft">
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{p.tag} · {p.dias}</span>
                   <h3 className="mt-4 text-2xl font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm opacity-80">{p.extra}</p>
@@ -361,22 +360,30 @@ function Index() {
                     </div>
                   )}
                   <div className="mt-auto pt-8">
-                    {p.featured ? (
-                      <>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Primera preventa</p>
-                        <p className="mt-2 text-4xl font-bold text-gold">${promocionTresDias.preventa.precioUSD.toLocaleString("en-US")} <span className="text-base">USD</span></p>
-                        <p className="mt-2 text-sm">Hasta el {promocionTresDias.preventa.limite.dia} de {new Intl.DateTimeFormat("es", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, promocionTresDias.preventa.limite.mes - 1, 1)))}</p>
-                        <p className="mt-4 text-sm opacity-80">Precio full: <span className="font-semibold">${p.price.toLocaleString("en-US")} USD</span></p>
-                        <p className="mt-4 border-t border-primary/30 pt-4 text-base font-semibold">Separa el cupo con <span className="text-primary">${promocionTresDias.reservaUSD} USD</span></p>
-                      </>
-                    ) : (
-                      <p className="text-4xl font-bold text-gold">${p.price.toLocaleString("en-US")} <span className="text-base">USD</span></p>
-                    )}
+                    {p.featured && <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Precio full</p>}
+                    <p className="text-4xl font-bold text-gold">${p.price.toLocaleString("en-US")} <span className="text-base">USD</span></p>
                     <a href="#inscripcion" className="mt-6 block rounded-full bg-gold py-3 text-center text-sm font-semibold uppercase tracking-widest text-primary-foreground transition hover:brightness-110">Reservar</a>
                   </div>
                 </div>
               </Reveal>
             ))}
+          </div>
+          <div className="relative mt-12 bg-secondary px-8 py-10 text-secondary-foreground md:px-12">
+            <span className="absolute -top-3 right-6 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-primary-foreground">Preventa</span>
+            <div className="grid gap-8 md:grid-cols-2 md:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">{promocionTresDias.preventa.numero}ª preventa</p>
+                <h3 className="mt-3 text-3xl font-bold">Primera preventa</h3>
+                <p className="mt-2 text-sm opacity-80">Los 3 días · 1, 2 y 3 de diciembre</p>
+                <p className="mt-5 text-4xl font-bold text-gold">${promocionTresDias.preventa.precioUSD.toLocaleString("en-US")} <span className="text-base">USD</span></p>
+                <p className="mt-2 text-sm">Hasta el {promocionTresDias.preventa.limite.dia} de {new Intl.DateTimeFormat("es", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, promocionTresDias.preventa.limite.mes - 1, 1)))}</p>
+              </div>
+              <div className="border-t border-primary/30 pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
+                <p className="text-lg font-semibold">Separa el cupo con <span className="text-primary">${promocionTresDias.reservaUSD} USD</span></p>
+                <p className="mt-3 text-sm opacity-80">Precio full: <span className="font-semibold">${promocionTresDias.precioUSD.toLocaleString("en-US")} USD</span></p>
+                <a href="#inscripcion" className="mt-6 block rounded-full bg-gold px-6 py-3 text-center text-sm font-semibold uppercase tracking-widest text-primary-foreground transition hover:brightness-110">Reservar preventa</a>
+              </div>
+            </div>
           </div>
           <p className="mt-8 text-center font-semibold uppercase tracking-[0.3em] text-primary">✓ Cupos limitados</p>
           <Reveal className="mt-12"><img src={egresadas.url} alt="Egresadas de Lyos Academy con sus certificados" className="w-full rounded-[2rem] shadow-soft" /></Reveal>
