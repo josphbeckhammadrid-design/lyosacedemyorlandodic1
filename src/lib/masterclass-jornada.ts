@@ -6,6 +6,15 @@ export const jornada = {
 export const notaModelos = `Vamos a tener ${jornada.modelos.hombres + jornada.modelos.mujeres} modelos con ${jornada.modelos.condicion}: ${jornada.modelos.hombres} hombres y ${jornada.modelos.mujeres} mujeres.`;
 export const notaRefrigerio = `Coffee break a las ${jornada.refrigerio.hora} a. m.`;
 
+export const promocionTresDias = {
+  precioUSD: 1050,
+  regalo: {
+    nombre: "Kit de Restauración Capilar",
+    productos: ["1 reposición lipídica", "1 reposición proteica", "1 reposición aminoácidos"],
+  },
+  descuento: { porcentaje: 10, categoria: "aparatología" },
+} as const;
+
 export const bioregeneracionModulos = [
   { n: 1, titulo: "Fundamentos de tricología", temas: ["Anatomía del cuero cabelludo", "Estructura de la piel (epidermis, dermis, hipodermis)", "Ciclo de crecimiento capilar (anágena, catágena, telógena)", "Tipos de cuero cabelludo", "Zonas craneales (frontal, parietal, occipital)", "Profundidades seguras de trabajo"] },
   { n: 2, titulo: "Exosomas capilares", temas: ["Qué son los exosomas", "Origen y composición", "Mecanismo de acción", "Diferencia entre exosomas, vitaminas y otros activos", "Indicaciones y limitaciones"] },
